@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gemini Vision Command Generator</title>
+  <title>Gemini Vision Command & Project Generator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -182,6 +182,7 @@
     .code-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .code-btn { display: inline-flex; align-items: center; gap: 6px; color: var(--text-soft); background: rgba(255,255,255,.055); border: 1px solid var(--border); border-radius: 10px; padding: 7px 9px; cursor: pointer; font-size: 12px; }
     .code-btn:hover { color: var(--text); border-color: rgba(139,92,246,.40); background: rgba(139,92,246,.12); }
+    .download-all-btn { background: rgba(139, 92, 246, 0.22); border-color: rgba(139, 92, 246, 0.45); color: #f8fafc; font-weight: 600; }
     .code-body { overflow-x: auto; padding: 16px; font: 13px/1.65 "JetBrains Mono", monospace; }
     .code-body pre { margin: 0; }
 
@@ -272,7 +273,7 @@
           <div class="brand-mark">AI</div>
           <div>
             <div class="brand-title">Command Studio</div>
-            <div class="brand-subtitle">Gemini vision + fallback AI</div>
+            <div class="brand-subtitle">Mirai &amp; project builder</div>
           </div>
         </div>
         <button class="new-chat-btn" onclick="startNewChat()">
@@ -302,7 +303,7 @@
         <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Open sidebar">
           <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
-        <span class="mobile-title">Gemini Command Studio</span>
+        <span class="mobile-title">Mirai Command Studio</span>
         <button class="mobile-menu-btn" onclick="startNewChat()" aria-label="New chat">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
         </button>
@@ -311,7 +312,7 @@
       <div class="topbar">
         <button class="model-selector" type="button">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2z"/></svg>
-          Gemini Vision Command Generator
+          Mirai &amp; Bot Command Generator
         </button>
         <div class="status-pill"><span class="status-dot"></span> Primary Gemini · Legacy fallback ready</div>
       </div>
@@ -319,33 +320,33 @@
       <div class="chat-area" id="chatArea">
         <section class="welcome" id="welcome">
           <div class="welcome-card">
-            <div class="hero-badge">Gemini Vision enabled · upload images, JS, Python and docs</div>
-            <h1>Create FB bot commands <span>from anything.</span></h1>
-            <p>Describe the command, attach screenshots or source files, and the generator will produce a complete Priyanshu bot command with the full config block, handlers, and error handling.</p>
+            <div class="hero-badge">Mirai commands &amp; full projects · main.js, index.js, package.json</div>
+            <h1>Create Mirai bots &amp; commands <span>from anything.</span></h1>
+            <p>Ask for a single command or a full Mirai project with separate files like <code>index.js</code>, <code>main.js</code>, and <code>package.json</code>, or attach screenshots and source files.</p>
 
             <div class="feature-row">
-              <span class="feature-chip">Image understanding</span>
-              <span class="feature-chip">Code/file context</span>
-              <span class="feature-chip">Complete config format</span>
-              <span class="feature-chip">Old AI fallback</span>
+              <span class="feature-chip">Mirai multi-file projects</span>
+              <span class="feature-chip">main.js · index.js · package.json</span>
+              <span class="feature-chip">Image &amp; code context</span>
+              <span class="feature-chip">Per-file copy &amp; download</span>
             </div>
 
             <div class="examples">
-              <button class="example-btn" onclick="useExample(this)" data-text="Create an antichange command with on/off controls for group name, group image, and nicknames">
-                <strong>Moderation system</strong>
-                <span>Create antichange/lockdown command with ADMIN permission and sub-options.</span>
+              <button class="example-btn" onclick="useExample(this)" data-text="Create a complete Mirai bot project with index.js, main.js, and package.json">
+                <strong>Mirai full project</strong>
+                <span>Generate separate index.js, main.js, and package.json files one by one.</span>
               </button>
-              <button class="example-btn" onclick="useExample(this)" data-text="Create a command from the attached screenshot and helper JS file">
-                <strong>Use attachments</strong>
-                <span>Attach image or code and ask Gemini to convert it into a command.</span>
+              <button class="example-btn" onclick="useExample(this)" data-text="Create a Mirai command with config, onStart, and onChat for group moderation">
+                <strong>Mirai command module</strong>
+                <span>Build a clean Mirai command file with proper config and event handlers.</span>
               </button>
               <button class="example-btn" onclick="useExample(this)" data-text="Create a quiz command that uses handleReply and keeps score">
                 <strong>Interactive command</strong>
                 <span>Generate reply-handler based games, forms, quizzes and conversations.</span>
               </button>
-              <button class="example-btn" onclick="useExample(this)" data-text="Create a balance command using global.Currency database model">
-                <strong>Database command</strong>
-                <span>Use global models like Currency, User and Thread safely.</span>
+              <button class="example-btn" onclick="useExample(this)" data-text="Create a command from the attached screenshot and helper JS file">
+                <strong>Use attachments</strong>
+                <span>Attach image or code and turn it into a command or project.</span>
               </button>
             </div>
           </div>
@@ -368,13 +369,13 @@
             <button class="attachment-btn" type="button" id="attachBtn" onclick="openFilePicker()" title="Attach image/code/file">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48" /></svg>
             </button>
-            <textarea class="chat-input" id="chatInput" placeholder="Describe command... attach files if needed" rows="1" onkeydown="handleKeyDown(event)" oninput="autoResize(this)"></textarea>
+            <textarea class="chat-input" id="chatInput" placeholder="Ask for a Mirai command or project (index.js, main.js, package.json)..." rows="1" onkeydown="handleKeyDown(event)" oninput="autoResize(this)"></textarea>
             <button class="send-btn" id="sendBtn" onclick="handleMainButtonClick()" title="Generate">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" /></svg>
             </button>
           </div>
           <input type="file" id="fileInput" multiple style="display:none" accept="image/*,.js,.jsx,.ts,.tsx,.py,.json,.md,.txt,.html,.css,.yml,.yaml,.xml,.csv,.sh,.java,.go,.php,.rb,.lua,.c,.cpp,.h,.hpp,.pdf,.doc,.docx" />
-          <div class="input-hint">Tip: upload a screenshot or source file and ask for a custom command. Always verify generated code.</div>
+          <div class="input-hint">Tip: ask for Mirai files like main.js, index.js, package.json or sub-files separately.</div>
         </div>
       </div>
     </main>
@@ -384,6 +385,7 @@
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
   <script src="chat.js"></script>
 </body>
 
